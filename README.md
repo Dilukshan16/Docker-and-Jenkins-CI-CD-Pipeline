@@ -1,6 +1,6 @@
-# CI/CD Pipeline with Docker and Jenkins
+# Node.js CI/CD Pipeline with Docker and Jenkins
 
-This repository contains code for setting up a Continuous Integration/Continuous Deployment (CI/CD) pipeline using Docker and Jenkins. The pipeline automates the process of building, testing, and deploying applications, ensuring efficiency and consistency in software development workflows.
+This project demonstrates a complete Continuous Integration and Continuous Deployment (CI/CD) workflow for a Node.js application using Jenkins and Docker. The pipeline automates source code retrieval, Docker image creation, and image publishing to Docker Hub.
 
 ## Overview
 
@@ -19,7 +19,7 @@ To set up the CI/CD pipeline in your environment, follow these steps:
 
 1. **Clone Repository**: Clone this repository to your local machine using the following command:
    ```
-   git clone https://github.com/HGSChandeepa/GitHub-Docker-and-Jenkins-CI-CD-Pipeline
+   git clone https://github.com/Dilukshan16/Docker-and-Jenkins-CI-CD-Pipeline.git
    ```
 2. **Configure Jenkins**: Set up Jenkins on your server and configure it to monitor the GitHub repository for changes. Install necessary plugins like Docker Pipeline Plugin.
 3. **Set Up DockerHub**: Ensure you have an account on DockerHub where Jenkins can push Docker images. 
@@ -37,6 +37,4 @@ To set up the CI/CD pipeline in your environment, follow these steps:
 
 Contributions are welcome! If you have suggestions, enhancements, or bug fixes, feel free to open an issue or create a pull request.
 
-## License
 
-This project is licensed under the [MIT License](LICENSE).
