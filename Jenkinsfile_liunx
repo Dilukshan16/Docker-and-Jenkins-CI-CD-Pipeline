@@ -5,33 +5,33 @@ pipeline {
         stage('SCM Checkout') {
             steps {
                 retry(3) {
-                    git branch: 'main', url: 'https://github.com/HGSChandeepa/test-node'
+                    git branch: 'main', url: 'https://github.com/Dilukshan16/Docker-and-Jenkins-CI-CD-Pipeline.git'
                 }
             }
         }
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t adomicarts/nodeapp-cuban:${BUILD_NUMBER} .'
+                bat 'docker build -t dilukshan16/jenkinspipeline:%BUILD_NUMBER% .'
             }
         }
         stage('Login to Docker Hub') {
             steps {
-                withCredentials([string(credentialsId: 'samin-docker', variable: 'samindocker')]) {
+                withCredentials([string(credentialsId: 'dilukshan-dockerhub', variable: 'dilukshanDockerHub')]) {
                     script {  
-                        sh "docker login -u adomicarts -p '${samindocker}'"
+                        bat "echo %dilukshanDockerHub% | docker login -u dilukshan16 --password-stdin"
                     }
                 }
             }
         }
         stage('Push Image') {
             steps {
-                sh "docker push adomicarts/nodeapp-cuban:${BUILD_NUMBER}"
+                bat "docker push dilukshan16/jenkinspipeline:%BUILD_NUMBER%"
             }
         }
     }
     post {
         always {
-            sh 'docker logout'
+            bat 'docker logout' 
         }
     }
 }
